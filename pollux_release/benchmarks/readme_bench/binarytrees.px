@@ -1,0 +1,36 @@
+struct Node { val left right }
+
+fn make_tree(depth) {
+    if depth == 0 { ret Node(0, null, null) }
+    ret Node(0, make_tree(depth - 1), make_tree(depth - 1))
+}
+
+fn check_tree(node) {
+    if node.left == null { ret 1 }
+    ret 1 + check_tree(node.left) + check_tree(node.right)
+}
+
+let max_depth = 12
+let min_depth = 4
+let stretch_depth = max_depth + 1
+let stretch_tree = make_tree(stretch_depth)
+print(check_tree(stretch_tree))
+
+let long_lived_tree = make_tree(max_depth)
+
+let depth = min_depth
+while depth <= max_depth {
+    let iterations = 1
+    let d2 = max_depth - depth + min_depth
+    while d2 > 0 { iterations = iterations * 2; d2 = d2 - 1 }
+    let check = 0
+    let i = 0
+    while i < iterations {
+        check = check + check_tree(make_tree(depth))
+        i = i + 1
+    }
+    print(iterations)
+    print(check)
+    depth = depth + 2
+}
+print(check_tree(long_lived_tree))

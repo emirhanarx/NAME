@@ -1,0 +1,11 @@
+# ornek.px dosyası
+let isim = "Ahmet"
+let sayi1 = 10
+let sayi2 = 20
+
+fn topla(a, b) {
+    ret a + b
+}
+
+let sonuc = topla(sayi1, sayi2)
+print("Merhaba " + isim + ", Toplam Sonucu: " + str(sonuc))

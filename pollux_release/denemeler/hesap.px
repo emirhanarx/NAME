@@ -1,0 +1,37 @@
+# basit_hesap.px
+
+print("=== Pollux Hesap Makinesi ===")
+
+print("Birinci sayı:")
+let a = float(input())
+
+print("İşlem (+, -, *, /):")
+let op = input()
+
+print("İkinci sayı:")
+let b = float(input())
+
+let sonuc = 0.0
+let gecerli = true
+
+if op == "+" {
+    sonuc = a + b
+} else if op == "-" {
+    sonuc = a - b
+} else if op == "*" {
+    sonuc = a * b
+} else if op == "/" {
+    if b == 0 {
+        print("Hata: sıfıra bölme")
+        gecerli = false
+    } else {
+        sonuc = a / b
+    }
+} else {
+    print("Hata: geçersiz operatör")
+    gecerli = false
+}
+
+if gecerli {
+    print("Sonuç: " + str(sonuc))
+}

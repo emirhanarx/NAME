@@ -1,0 +1,5 @@
+fn sum(n, acc) {
+    if n == 0 { ret acc }
+    ret sum(n - 1, acc + n)
+}
+print(sum(1000000, 0))

@@ -1,0 +1,87 @@
+# gelismis.px — Pollux Gelişmiş Özellikler Testi
+import math
+
+# 1. STRUCT ve METOD KULLANIMI
+struct BankaHesabi {
+    sahip
+    bakiye
+}
+
+fn BankaHesabi.para_yatir(self, miktar) {
+    if miktar <= 0 {
+        print("Geçersiz miktar!")
+        ret false
+    }
+    self.bakiye = self.bakiye + miktar
+    print(f"{self.sahip} hesabına {miktar} TL yatırıldı. Yeni bakiye: {self.bakiye}")
+    ret true
+}
+
+fn BankaHesabi.para_cek(self, miktar) {
+    if miktar > self.bakiye {
+        print(f"Yetersiz bakiye! Mevcut: {self.bakiye}")
+        ret false
+    }
+    self.bakiye = self.bakiye - miktar
+    print(f"{self.sahip} hesabından {miktar} TL çekildi. Kalan bakiye: {self.bakiye}")
+    ret true
+}
+
+# 2. CLOSURE (Kendi durumunu tutan fonksiyon üretici)
+fn islem_sayaci_olustur() {
+    let toplam_islem = 0
+    fn arttir() {
+        toplam_islem = toplam_islem + 1
+        ret toplam_islem
+    }
+    ret arttir
+}
+
+# 3. TAIL CALL OPTIMIZATION (TCO - Bellek şişmeyen hızlı rekürsiyon)
+fn faktoriyel_tco(n, acc) {
+    if n <= 1 { ret acc }
+    ret faktoriyel_tco(n - 1, n * acc)
+}
+
+# --- ANA PROGRAM BAŞLANGICI ---
+print("=== POLLUX GELİŞMİŞ DEMO BAŞLADI ===")
+
+# Banka Hesabı Oluşturma ve Metod Çağrıları
+let ahmet_hesap = BankaHesabi("Ahmet", 1000.0)
+ahmet_hesap.para_yatir(500.0)
+ahmet_hesap.para_cek(200.0)
+
+print("-----------------------------------")
+
+# Closure Kullanımı
+let sayac = islem_sayaci_olustur()
+print(f"İşlem 1 tamamlandı. Sayaç: {sayac()}")
+print(f"İşlem 2 tamamlandı. Sayaç: {sayac()}")
+
+print("-----------------------------------")
+
+# Liste, Döngü ve Matematik Kütüphanesi
+let sayilar = [10, 20, 30, 40]
+let kare_toplami = 0
+
+for s in sayilar {
+    kare_toplami = kare_toplami + math.pow(s, 2)
+}
+print(f"Sayılar listesinin kareleri toplamı: {kare_toplami}")
+
+# TCO İle Faktöriyel Hesaplama
+let fakt_sonuc = faktoriyel_tco(10, 1)
+print(f"10! (Faktöriyel TCO) = {fakt_sonuc}")
+
+print("-----------------------------------")
+
+# Hata Yakalama (Try / Catch)
+# Not: Pollux'ta '//' simgesi yorum değil, tamsayı bölme operatörüdür!
+try {
+    print("Sıfıra bölme hatası testi yapılıyor...")
+    let x = 100 // 0
+} catch e {
+    print("Hata başarıyla yakalandı: " + e.message)
+}
+
+print("=== DEMO BİTTİ ===")

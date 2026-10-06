@@ -1,0 +1,39 @@
+fn min3(a, b, c) {
+    let r = a
+    if b < r { r = b }
+    if c < r { r = c }
+    ret r
+}
+
+fn levenshtein(s, t) {
+    let sl = s.len()
+    let tl = t.len()
+    let d = []
+    let i = 0
+    while i <= sl {
+        let row = []
+        let j = 0
+        while j <= tl { row.append(0); j = j + 1 }
+        d.append(row)
+        i = i + 1
+    }
+    i = 0; while i <= sl { d[i][0] = i; i = i + 1 }
+    let j = 0; while j <= tl { d[0][j] = j; j = j + 1 }
+    i = 1
+    while i <= sl {
+        j = 1
+        while j <= tl {
+            let cost = 1
+            if s[i-1] == t[j-1] { cost = 0 }
+            d[i][j] = min3(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + cost)
+            j = j + 1
+        }
+        i = i + 1
+    }
+    ret d[sl][tl]
+}
+
+let a = "abcdefghijklmnopqrstuvwxyz"
+let b = "zyxwvutsrqponmlkjihgfedcba"
+let i = 0; while i < 20 { let _ = levenshtein(a, b); i = i + 1 }
+print(levenshtein(a, b))

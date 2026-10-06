@@ -1,0 +1,25 @@
+fn qsort(lst, lo, hi) {
+    if lo >= hi { ret null }
+    let pivot = lst[hi]
+    let i = lo
+    let j = lo
+    while j < hi {
+        if lst[j] <= pivot {
+            let tmp = lst[i]; lst[i] = lst[j]; lst[j] = tmp
+            i = i + 1
+        }
+        j = j + 1
+    }
+    let tmp = lst[i]; lst[i] = lst[hi]; lst[hi] = tmp
+    qsort(lst, lo, i - 1)
+    qsort(lst, i + 1, hi)
+}
+
+import random
+let n = 10000
+let lst = []
+let i = 0
+while i < n { lst.append(random.randint(0, 1000000)); i = i + 1 }
+qsort(lst, 0, n - 1)
+print(lst[0])
+print(lst[n - 1])
